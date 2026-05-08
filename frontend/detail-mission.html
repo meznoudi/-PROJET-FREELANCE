@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détail mission - FreelanceHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animation de fond */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 25%);
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            animation: float 12s infinite ease-in-out;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(-10px); }
+        }
+
+        /* Header futuriste */
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(226, 229, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #000000 0%, #a24b4b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #a24b4b;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #a24b4b;
+        }
+
+        /* Main content */
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .detail-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.6s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Detail header */
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-title {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1a1a2e 0%, #a24b4b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .mission-status {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-ouverte { background: #dbeafe; color: #2563eb; }
+        .status-en-cours { background: #fef3c7; color: #d97706; }
+        .status-terminee { background: #d1fae5; color: #059669; }
+
+        /* Detail sections */
+        .detail-section {
+            margin: 1.5rem 0;
+            padding: 1rem 1.2rem;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #a24b4b;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .detail-section p {
+            color: #333;
+            line-height: 1.5;
+        }
+
+        /* Freelance info */
+        .freelance-info {
+            background: rgba(162, 75, 75, 0.1);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 1rem;
+            border-left: 3px solid #a24b4b;
+        }
+
+        .freelance-info .detail-label {
+            color: #a24b4b;
+        }
+
+        /* Buttons */
+        .detail-section .btn-action {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-right: 0.8rem;
+            margin-top: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-postuler {
+            background: linear-gradient(135deg, #a24b4b 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-modifier {
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            color: #1f2937;
+        }
+
+        .btn-supprimer {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .btn-terminer {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: white;
+        }
+
+        .btn-facture {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(162, 75, 75, 0.3);
+            border-top-color: #a24b4b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .detail-container {
+                padding: 1.5rem;
+            }
+            
+            .detail-title {
+                font-size: 1.3rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .detail-section .btn-action {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg" id="animatedBg"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">FreelanceHub</div>
+            <ul>
+                <li><a href="#" id="back-link" onclick="history.back()">← Retour</a></li>
+                <li><a href="#" onclick="logout()">🚪 Déconnexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="detail-container" class="detail-container">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>Chargement des détails de la mission...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FreelanceHub - La plateforme des talents freelances</p>
+    </footer>
+
+    <script src="script-detail-mission.js"></script>
+    
+    <script>
+        // Créer les formes flottantes pour l'arrière-plan
+        function createFloatingShapes() {
+            const bg = document.getElementById('animatedBg');
+            if (!bg) return;
+            
+            for (let i = 0; i < 80; i++) {
+                const shape = document.createElement('div');
+                shape.classList.add('floating-shape');
+                const size = Math.random() * 4 + 1;
+                shape.style.width = size + 'px';
+                shape.style.height = size + 'px';
+                shape.style.left = Math.random() * 100 + '%';
+                shape.style.top = Math.random() * 100 + '%';
+                shape.style.opacity = Math.random() * 0.6 + 0.2;
+                shape.style.animationDelay = Math.random() * 10 + 's';
+                shape.style.animationDuration = Math.random() * 15 + 5 + 's';
+                bg.appendChild(shape);
+            }
+        }
+        
+        createFloatingShapes();
+    </script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messagerie - FreelanceHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animation de fond */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 25%);
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            animation: float 12s infinite ease-in-out;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(-10px); }
+        }
+
+        /* Header futuriste */
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(226, 229, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #000000 0%, #a24b4b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #a24b4b;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #a24b4b;
+        }
+
+        /* Main content */
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .chat-container {
+            display: flex;
+            height: calc(100vh - 180px);
+            gap: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Conversations list */
+        .conversations-list {
+            width: 320px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .conversation-item {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .conversation-item:hover {
+            background: rgba(162, 75, 75, 0.1);
+            transform: translateX(5px);
+        }
+
+        .conversation-item.active {
+            background: rgba(162, 75, 75, 0.15);
+            border-left: 3px solid #a24b4b;
+        }
+
+        .conversation-name {
+            font-weight: bold;
+            margin-bottom: 0.2rem;
+            color: #1a1a2e;
+        }
+
+        .conversation-last {
+            font-size: 0.8rem;
+            color: #666;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Chat area */
+        .chat-area {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .chat-header {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #a24b4b 0%, #764ba2 100%);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 20px;
+            word-wrap: break-word;
+            animation: messageAppear 0.3s ease-out;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #a24b4b 0%, #764ba2 100%);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: rgba(0, 0, 0, 0.05);
+            color: #1a1a2e;
+            border-bottom-left-radius: 5px;
+        }
+
+        .message-info {
+            font-size: 0.7rem;
+            margin-top: 0.3rem;
+            opacity: 0.7;
+        }
+
+        .message.sent .message-info {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Chat input */
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            gap: 0.8rem;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: #a24b4b;
+            box-shadow: 0 0 0 3px rgba(162, 75, 75, 0.1);
+        }
+
+        .chat-input button {
+            background: linear-gradient(135deg, #a24b4b 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 0.8rem 1.8rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(162, 75, 75, 0.4);
+        }
+
+        .empty-chat, .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        /* Scrollbar styling */
+        .conversations-list::-webkit-scrollbar,
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .conversations-list::-webkit-scrollbar-track,
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .conversations-list::-webkit-scrollbar-thumb,
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #a24b4b;
+            border-radius: 10px;
+        }
+
+        footer {
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .chat-container {
+                flex-direction: column;
+                height: auto;
+                gap: 1rem;
+            }
+            
+            .conversations-list {
+                width: 100%;
+                max-height: 300px;
+            }
+            
+            .message {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg" id="animatedBg"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">FreelanceHub</div>
+            <ul>
+                <li><a href="#" id="dashboard-link">Dashboard</a></li>
+                <li><a href="chat.html" style="font-weight: bold; color: #a24b4b;">💬 Messagerie</a></li>
+                <li><a href="profil.html">👤 Mon Profil</a></li>
+                <li><a href="#" onclick="logout()">🚪 Déconnexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="chat-container">
+            <div class="conversations-list" id="conversations-list">
+                <div class="loading">⏳ Chargement des conversations...</div>
+            </div>
+            
+            <div class="chat-area">
+                <div class="chat-header" id="chat-header">
+                    💬 Sélectionnez une conversation
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="empty-chat">👈 Cliquez sur une conversation pour commencer</div>
+                </div>
+                <div class="chat-input" id="chat-input" style="display: none;">
+                    <input type="text" id="message-input" placeholder="Écrivez votre message..." onkeypress="if(event.key==='Enter') envoyerMessage()">
+                    <button onclick="envoyerMessage()">📤 Envoyer</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FreelanceHub - La plateforme des talents freelances</p>
+    </footer>
+
+    <script src="script-chat.js"></script>
+    
+    <script>
+        // Créer les formes flottantes pour l'arrière-plan
+        function createFloatingShapes() {
+            const bg = document.getElementById('animatedBg');
+            if (!bg) return;
+            
+            for (let i = 0; i < 80; i++) {
+                const shape = document.createElement('div');
+                shape.classList.add('floating-shape');
+                const size = Math.random() * 4 + 1;
+                shape.style.width = size + 'px';
+                shape.style.height = size + 'px';
+                shape.style.left = Math.random() * 100 + '%';
+                shape.style.top = Math.random() * 100 + '%';
+                shape.style.opacity = Math.random() * 0.6 + 0.2;
+                shape.style.animationDelay = Math.random() * 10 + 's';
+                shape.style.animationDuration = Math.random() * 15 + 5 + 's';
+                bg.appendChild(shape);
+            }
+        }
+        
+        createFloatingShapes();
+    </script>
+</body>
+</html>

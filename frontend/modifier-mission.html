@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier la mission - FreelanceHub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animation de fond */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            background: radial-gradient(circle at center, rgba(255,255,255,0.03), transparent 25%);
+        }
+
+        .floating-shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            animation: float 12s infinite ease-in-out;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-30px) translateX(-10px); }
+        }
+
+        /* Header futuriste */
+        header {
+            position: relative;
+            z-index: 10;
+            background: rgba(226, 229, 232, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #000000 0%, #a24b4b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #a24b4b;
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::before {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #a24b4b;
+        }
+
+        /* Main content */
+        main {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 0.6s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-container h1 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #a24b4b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
+        }
+
+        /* Form groups */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #a24b4b;
+            box-shadow: 0 0 0 3px rgba(162, 75, 75, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Buttons */
+        button {
+            background: linear-gradient(135deg, #a24b4b 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 12px;
+            width: 100%;
+            margin-top: 0.8rem;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow: 0 5px 15px rgba(162, 75, 75, 0.4);
+        }
+
+        .btn-supprimer {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .btn-supprimer:hover {
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-annuler {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .btn-annuler:hover {
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        /* Messages */
+        .message {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            color: #059669;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            color: #dc2626;
+        }
+
+        /* Loading state */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(162, 75, 75, 0.3);
+            border-top-color: #a24b4b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        footer {
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .form-container {
+                padding: 1.5rem;
+            }
+            
+            .form-container h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg" id="animatedBg"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">FreelanceHub</div>
+            <ul>
+                <li><a href="dashboard-client.html">📊 Dashboard</a></li>
+                <li><a href="candidatures-client.html">📋 Candidatures</a></li>
+                <li><a href="nouvelle-mission.html">➕ Nouvelle Mission</a></li>
+                <li><a href="profil.html">👤 Mon Profil</a></li>
+                <li><a href="chat.html">💬 Messagerie</a></li>
+                <li><a href="#" onclick="logout()">🚪 Déconnexion</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container">
+            <h1>✏️ Modifier la mission</h1>
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Chargement de la mission...</p>
+            </div>
+            
+            <form id="missionForm" style="display: none;">
+                <div class="form-group">
+                    <label>📌 Titre *</label>
+                    <input type="text" id="titre" required placeholder="Ex: Développement site e-commerce">
+                </div>
+                
+                <div class="form-group">
+                    <label>📝 Description *</label>
+                    <textarea id="description" required placeholder="Décrivez votre projet..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>💰 Budget minimum (€) *</label>
+                    <input type="number" id="budget_min" required placeholder="1000">
+                </div>
+                
+                <div class="form-group">
+                    <label>💰 Budget maximum (€) *</label>
+                    <input type="number" id="budget_max" required placeholder="5000">
+                </div>
+                
+                <div class="form-group">
+                    <label>🛠️ Compétences requises *</label>
+                    <input type="text" id="competences" required placeholder="Python, Django, React...">
+                </div>
+                
+                <div class="form-group">
+                    <label>📅 Date limite *</label>
+                    <input type="date" id="date_limite" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>📊 Statut</label>
+                    <select id="statut">
+                        <option value="ouverte">🟢 Ouverte</option>
+                        <option value="en_cours">🟡 En cours</option>
+                        <option value="terminee">🔵 Terminée</option>
+                    </select>
+                </div>
+                
+                <button type="submit">💾 Enregistrer les modifications</button>
+                <button type="button" class="btn-supprimer" onclick="supprimerMission()">🗑️ Supprimer la mission</button>
+                <button type="button" class="btn-annuler" onclick="window.location.href='dashboard-client.html'">❌ Annuler</button>
+            </form>
+            
+            <div id="message" class="message"></div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 FreelanceHub - La plateforme des talents freelances</p>
+    </footer>
+
+    <script src="script-modifier-mission.js"></script>
+    
+    <script>
+        // Créer les formes flottantes pour l'arrière-plan
+        function createFloatingShapes() {
+            const bg = document.getElementById('animatedBg');
+            if (!bg) return;
+            
+            for (let i = 0; i < 80; i++) {
+                const shape = document.createElement('div');
+                shape.classList.add('floating-shape');
+                const size = Math.random() * 4 + 1;
+                shape.style.width = size + 'px';
+                shape.style.height = size + 'px';
+                shape.style.left = Math.random() * 100 + '%';
+                shape.style.top = Math.random() * 100 + '%';
+                shape.style.opacity = Math.random() * 0.6 + 0.2;
+                shape.style.animationDelay = Math.random() * 10 + 's';
+                shape.style.animationDuration = Math.random() * 15 + 5 + 's';
+                bg.appendChild(shape);
+            }
+        }
+        
+        createFloatingShapes();
+    </script>
+</body>
+</html>
